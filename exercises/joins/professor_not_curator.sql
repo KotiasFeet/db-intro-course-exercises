@@ -7,3 +7,15 @@
 --          - повним іменем викладача
 
 -- Рішення:
+select
+    p.first_name || ' ' || p.last_name as professor_name,
+    prof.job_title
+from professor prof
+         inner join person p on p.person_id = prof.person_id
+where prof.professor_status = 'active'
+  and not exists (
+    select 1
+    from student_group sg
+    where sg.curator_id = prof.professor_id
+)
+order by professor_name;
